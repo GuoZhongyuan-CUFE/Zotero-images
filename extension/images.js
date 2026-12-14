@@ -1,8 +1,78 @@
+const THEME_PREF_KEY = 'extensions.zotero-images.cardTheme';
+const DEFAULT_THEME_ID = 'cobalt';
+const CARD_THEMES = [
+  { id: 'cobalt', label: '深海钴蓝', border: '#2563eb', outline: '#1d4ed8', header: '#eff6ff', divider: '#bfdbfe', text: '#0f172a', btnHover: '#dbeafe', shadow: '0 2px 8px rgba(37,99,235,.16)', resize: '#2563eb' },
+  { id: 'teal', label: '墨青黛绿', border: '#0f766e', outline: '#115e59', header: '#f0fdfa', divider: '#99f6e4', text: '#134e4a', btnHover: '#ccfbf1', shadow: '0 2px 8px rgba(15,118,110,.16)', resize: '#0f766e' },
+  { id: 'ink', label: '极简墨黑', border: '#1e293b', outline: '#0f172a', header: '#f1f5f9', divider: '#cbd5e1', text: '#09090b', btnHover: '#e2e8f0', shadow: '0 2px 8px rgba(15,23,42,.18)', resize: '#1e293b' },
+  { id: 'navy', label: '藏青深顶栏', border: '#1e3a5f', outline: '#172554', header: '#1e3a5f', divider: '#1e3a5f', text: '#ffffff', btnHover: 'rgba(255,255,255,.18)', shadow: '0 3px 10px rgba(30,58,95,.24)', resize: '#1e3a5f' },
+  { id: 'indigo', label: '学院靛紫', border: '#4f46e5', outline: '#4338ca', header: '#eef2ff', divider: '#c7d2fe', text: '#1e1b4b', btnHover: '#e0e7ff', shadow: '0 2px 8px rgba(79,70,229,.16)', resize: '#4f46e5' },
+  { id: 'wine', label: '胭脂酒红', border: '#9f1239', outline: '#881337', header: '#fff1f2', divider: '#fecdd3', text: '#4c0519', btnHover: '#ffe4e6', shadow: '0 2px 8px rgba(159,18,57,.16)', resize: '#9f1239' },
+];
+const CARD_THEME_MAP = Object.fromEntries(CARD_THEMES.map(t => [t.id, t]));
+
 var PageImages = class {
   constructor(config) {
     Object.assign(this,config);
     this.sessions = new Map(); this.stores = new Map(); this.nodes = new Set(); this.pendingWrites = new Set();
     this.onToolbar = this.onToolbar.bind(this);
+  }
+  getThemeId() {
+    if (this.themeId && CARD_THEME_MAP[this.themeId]) return this.themeId;
+    let saved = null;
+    try { saved = Zotero.Prefs?.get?.(THEME_PREF_KEY, true); } catch (_) {}
+    if (!saved) {
+      try {
+        if (Services.prefs?.prefHasUserValue?.(THEME_PREF_KEY)) {
+          saved = Services.prefs.getStringPref(THEME_PREF_KEY);
+        }
+      } catch (_) {}
+    }
+    return CARD_THEME_MAP[saved] ? saved : DEFAULT_THEME_ID;
+  }
+  getTheme() {
+    return CARD_THEME_MAP[this.getThemeId()] || CARD_THEME_MAP[DEFAULT_THEME_ID];
+  }
+  buildCardCSS(theme = this.getTheme()) {
+    return `.page-images-placing .page{cursor:crosshair!important}.page-images-dragging,.page-images-dragging *{user-select:none!important}.page-image-card{box-sizing:border-box;position:absolute;z-index:25;pointer-events:auto;border:2px solid ${theme.border};border-radius:6px;background:white;box-shadow:${theme.shadow};overflow:hidden;min-width:30px;min-height:24px;user-select:none}.page-image-card:focus-within,.page-image-card:hover{outline:2px solid ${theme.outline};outline-offset:1px}.page-image-head{height:24px;display:flex;align-items:center;gap:3px;background:${theme.header};border-bottom:1px solid ${theme.divider};color:${theme.text};font:700 12px/1.2 "SimHei","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;cursor:move;overflow:hidden}.page-image-title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:7px;font-weight:700;color:${theme.text}}.page-image-head button{border:0;background:transparent;color:${theme.text};cursor:pointer;min-width:23px;height:24px;padding:0;font:700 14px sans-serif;border-radius:4px}.page-image-head button:hover{background:${theme.btnHover}}.page-image-content{width:100%;height:calc(100% - 24px);object-fit:contain;display:block;cursor:zoom-in}.page-image-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 55%,${theme.resize} 56%,${theme.resize} 62%,transparent 63%,transparent 73%,${theme.resize} 74%,${theme.resize} 80%,transparent 81%);border:0;touch-action:none}.page-image-card[data-collapsed=true] .page-image-head{height:100%;border-bottom:0}.page-image-card[data-collapsed=true] .page-image-head button{height:20px}.page-image-card[data-collapsed=true] .page-image-content,.page-image-card[data-collapsed=true] .page-image-resize{display:none}`;
+  }
+  setTheme(themeId, notifySession = null) {
+    const theme = CARD_THEME_MAP[themeId] || CARD_THEME_MAP[DEFAULT_THEME_ID];
+    this.themeId = theme.id;
+    let persisted = false;
+    try {
+      if (typeof Zotero.Prefs?.set === 'function') {
+        Zotero.Prefs.set(THEME_PREF_KEY, theme.id, true);
+        persisted = true;
+      }
+    } catch (_) {}
+    if (!persisted) {
+      try {
+        Services.prefs?.setStringPref?.(THEME_PREF_KEY, theme.id);
+      } catch (_) {}
+    }
+    const css = this.buildCardCSS(theme);
+    for (const s of this.sessions.values()) {
+      for (const v of s.views.values()) {
+        if (v.style) v.style.textContent = css;
+      }
+      this.updateThemeUI(s);
+    }
+    if (notifySession) this.notice(notifySession, '已切换卡片配色：' + theme.label);
+    return theme;
+  }
+  updateThemeUI(s) {
+    if (!s) return;
+    const theme = this.getTheme();
+    if (s.themeLabel) s.themeLabel.textContent = '当前：' + theme.label;
+    if (!s.themeButtons) return;
+    for (const [id, btn] of s.themeButtons) {
+      const active = id === theme.id;
+      const t = CARD_THEME_MAP[id];
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.style.border = active ? `2px solid ${t.border}` : '1px solid #b9c6d4';
+      btn.style.fontWeight = active ? '700' : '500';
+      btn.style.boxShadow = active ? `0 0 0 1px ${t.border}33 inset` : 'none';
+    }
   }
   getWindow() {
     return this.win && !this.win.closed ? this.win : (this.win = Zotero.getMainWindow());
@@ -13,6 +83,8 @@ var PageImages = class {
   }
   async start() {
     this.active = true;
+    this.themeId = null;
+    this.themeId = this.getThemeId();
     this.win = Zotero.getMainWindow();
     this.io = IOUtils; this.paths = PathUtils;
     if (!this.io || !this.paths) throw new Error('Zotero 文件接口不可用');
@@ -138,7 +210,7 @@ var PageImages = class {
   }
   updateCount(s) {if(s.count)s.count.textContent=`本 PDF：${s.store.data.images.filter(i=>!i.deleted).length} 张图片 · 仅在本机保存`;}
   togglePanel(s) {
-    if(s.panel){s.panel.remove();s.panel=null;return;}
+    if(s.panel){s.panel.remove();s.panel=null;s.themeButtons=null;s.themeLabel=null;return;}
     if(!s.ready){this.notice(s,'正在读取图片，请稍后再点一次');return;}
     const doc=s.reader._iframeWindow.document,p=doc.createElement('section');s.panel=p;
     p.dataset.pageImagesPanel='true';p.setAttribute('aria-label','页内图片');
@@ -155,6 +227,26 @@ var PageImages = class {
     row2.append(hidden,this.button(doc,'恢复上一张',this.safe(()=>this.restore(s),s)));p.append(row2);
     const row3=doc.createElement('div');row3.style.cssText=row.style.cssText;
     row3.append(this.button(doc,'导出图片备份',this.safe(()=>this.exportData(s),s)),this.button(doc,'导入备份',this.safe(()=>this.importData(s),s)));p.append(row3);
+    const themeSection=doc.createElement('div');themeSection.dataset.pageImagesThemes='true';
+    themeSection.style.cssText='margin-top:12px;padding-top:10px;border-top:1px solid #b9c6d466;';
+    const themeHead=doc.createElement('div');themeHead.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;';
+    const themeTitle=doc.createElement('strong');themeTitle.textContent='卡片配色';themeTitle.style.fontWeight='600';
+    s.themeLabel=doc.createElement('span');s.themeLabel.style.opacity='.8';
+    themeHead.append(themeTitle,s.themeLabel);themeSection.append(themeHead);
+    const themeGrid=doc.createElement('div');themeGrid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;';
+    s.themeButtons=new Map();
+    for(const t of CARD_THEMES){
+      const tb=this.button(doc,'',this.safe(()=>this.setTheme(t.id,s),s),'切换为「'+t.label+'」卡片配色');
+      tb.dataset.pageImagesTheme=t.id;
+      tb.style.cssText='display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:Canvas;color:CanvasText;cursor:pointer;font:500 12px/1.3 system-ui,sans-serif;text-align:left;';
+      const swatch=doc.createElement('span');swatch.style.cssText=`display:inline-flex;align-items:center;justify-content:center;width:16px;height:14px;border-radius:3px;flex-shrink:0;border:2px solid ${t.border};background:${t.header};box-sizing:border-box;`;
+      const bar=doc.createElement('span');bar.style.cssText=`display:block;width:8px;height:2px;border-radius:1px;background:${t.text};`;
+      swatch.append(bar);
+      const name=doc.createElement('span');name.textContent=t.label;name.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+      tb.append(swatch,name);
+      themeGrid.append(tb);s.themeButtons.set(t.id,tb);
+    }
+    themeSection.append(themeGrid);p.append(themeSection);this.updateThemeUI(s);
     s.count=doc.createElement('p');s.count.style.cssText='font-size:12px;margin:12px 0 8px;padding-top:12px;border-top:1px solid #b9c6d466;';p.append(s.count);this.updateCount(s);
     s.status=doc.createElement('div');s.status.setAttribute('role','status');p.append(s.status);
     const hint=doc.createElement('small');hint.style.cssText='display:block;opacity:.8;margin-top:8px;line-height:1.65;';hint.textContent='双击图片可放大、填写说明。上方导出按钮会将所有未移除图片（含折叠、隐藏图片）写入新 PDF，并保留原生批注。图片数据仅存本机；迁移请导出备份。批注评论也支持插图：点击批注右上角“插图”，或在评论框内直接粘贴/拖入图片。';p.append(hint);
@@ -266,7 +358,7 @@ var PageImages = class {
       live.add(w);if(s.views.has(w))continue;
       const v={view,win:w,doc:w.document,app,nodes:new Map(),listeners:[],scheduled:false,suppressTimer:null};s.views.set(w,v);
       const style=v.doc.createElement('style');style.dataset.pageImagesStyle='true';
-      style.textContent=`.page-images-placing .page{cursor:crosshair!important}.page-images-dragging,.page-images-dragging *{user-select:none!important}.page-image-card{box-sizing:border-box;position:absolute;z-index:25;pointer-events:auto;border:1px solid #aebed0;border-radius:7px;background:white;box-shadow:0 3px 12px #132b4626;overflow:hidden;min-width:30px;min-height:24px;user-select:none}.page-image-card:focus-within,.page-image-card:hover{outline:2px solid #3979cc;outline-offset:1px}.page-image-head{height:24px;display:flex;align-items:center;gap:3px;background:#f2f5fa;color:#334155;font:11px/1.2 sans-serif;cursor:move;overflow:hidden}.page-image-title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:5px}.page-image-head button{border:0;background:transparent;color:#475569;cursor:pointer;min-width:23px;height:24px;padding:0;font:14px sans-serif}.page-image-content{width:100%;height:calc(100% - 24px);object-fit:contain;display:block;cursor:zoom-in}.page-image-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 55%,#96abc4 56%,#96abc4 62%,transparent 63%,transparent 73%,#96abc4 74%,#96abc4 80%,transparent 81%);border:0;touch-action:none}.page-image-card[data-collapsed=true] .page-image-content,.page-image-card[data-collapsed=true] .page-image-resize{display:none}`;
+      style.textContent=this.buildCardCSS();
       v.doc.head.append(style);v.style=style;
       const listen=(target,type,fn,opts)=>{target.addEventListener(type,fn,opts);v.listeners.push(()=>target.removeEventListener(type,fn,opts));};
       const schedule=()=>{if(v.scheduled)return;v.scheduled=true;w.requestAnimationFrame(()=>{v.scheduled=false;if(this.active)this.render(s,v);});};
@@ -441,14 +533,16 @@ var PageImages = class {
     }
   }
   async exportCard(s,record,width,height) {
+    const theme=this.getTheme();
     const w=s.reader._iframeWindow,canvas=w.document.createElement('canvas');
     const scale=Math.min(3,4096/Math.max(width,height));
     canvas.width=Math.max(1,Math.ceil(width*scale));canvas.height=Math.max(1,Math.ceil(height*scale));
     const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
     ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
     const header=Math.min(18,height*.25),pad=Math.min(4,width*.05,height*.05);
-    ctx.fillStyle='#f2f5fa';ctx.fillRect(0,0,width,header);
-    ctx.fillStyle='#334155';ctx.font=`${Math.min(9,header*.62)}px system-ui, sans-serif`;ctx.textBaseline='middle';
+    ctx.fillStyle=theme.header;ctx.fillRect(0,0,width,header);
+    if(theme.divider!==theme.header){ctx.fillStyle=theme.divider;ctx.fillRect(0,header-.7,width,.7);}
+    ctx.fillStyle=theme.text;ctx.font=`700 ${Math.min(9.5,header*.65)}px "SimHei","Microsoft YaHei","PingFang SC",sans-serif`;ctx.textBaseline='middle';
     let caption=(record.caption||'图片').replace(/\s+/g,' ');
     while(caption.length>1&&ctx.measureText(caption+'…').width>width-pad*2)caption=caption.slice(0,-1);
     if(caption!==(record.caption||'图片').replace(/\s+/g,' '))caption+='…';
@@ -457,7 +551,7 @@ var PageImages = class {
     const factor=Math.min((width-pad*2)/img.naturalWidth,(height-header-pad*2)/img.naturalHeight);
     const iw=img.naturalWidth*factor,ih=img.naturalHeight*factor;
     ctx.drawImage(img,(width-iw)/2,header+(height-header-ih)/2,iw,ih);
-    ctx.strokeStyle='#aebed0';ctx.lineWidth=.65;ctx.strokeRect(.325,.325,width-.65,height-.65);
+    ctx.strokeStyle=theme.border;ctx.lineWidth=1.2;ctx.strokeRect(.6,.6,width-1.2,height-1.2);
     return canvas.toDataURL('image/png');
   }
   async importData(s) {
@@ -479,7 +573,7 @@ var PageImages = class {
     try{
       const d=s.reader._iframeWindow.document;
       d.removeEventListener('keydown',s.onEscape,true);d.removeEventListener('paste',s.onPaste,true);
-      s.reader._iframeWindow.clearTimeout(s.toastTimer);s.panel?.remove();s.toast?.remove();d.querySelectorAll('[data-page-images-preview]').forEach(n=>n.remove());
+      s.reader._iframeWindow.clearTimeout(s.toastTimer);s.panel?.remove();s.panel=null;s.themeButtons=null;s.themeLabel=null;s.toast?.remove();d.querySelectorAll('[data-page-images-preview]').forEach(n=>n.remove());
     }catch(_){}
   }
   async stop() {
