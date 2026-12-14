@@ -2,6 +2,7 @@
 var PageImagesCore = (() => {
   const MAX_BYTES = 12 * 1024 * 1024;
   const MAX_FILE = 80 * 1024 * 1024;
+  const THEMES = new Set(['cobalt', 'teal', 'ink', 'navy', 'indigo', 'wine']);
   const copy = value => JSON.parse(JSON.stringify(value));
   function rect(values) {
     if (!Array.isArray(values) || values.length !== 4 || !values.every(n=>Number.isFinite(n)&&Math.abs(n)<1000000)) throw new Error('图片位置无效');
@@ -41,6 +42,8 @@ var PageImagesCore = (() => {
       i.rect = rect(i.rect); imageURL(i.data);
       i.caption = String(i.caption || '').slice(0,1000);
       i.collapsed = !!i.collapsed;
+      if (typeof i.theme === 'string' && THEMES.has(i.theme)) i.theme = i.theme;
+      else delete i.theme;
       i.deleted = typeof i.deleted === 'string' ? i.deleted : null;
     }
     return result;
