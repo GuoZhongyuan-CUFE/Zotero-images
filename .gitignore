@@ -1,0 +1,23 @@
+node_modules/
+dist/
+test-results.json
+*.log
+*.tmp
+*.bak
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+# Never commit real documents, Zotero backups or local test evidence.
+*.pdf
+*.sqlite
+page-image-notes/
+native-*.json
+before-*.json
+export-*.json
+zotero-action.js
+reload.js
+install.js

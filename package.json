@@ -1,0 +1,27 @@
+{
+  "name": "zotero-page-images-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zotero-images V 1.0.0: PDF page-overlay images, PDF export, and annotation-comment image embedding for Zotero 10 (based on zotero-page-images & zotero-rich-annotation)",
+  "license": "MIT",
+  "author": "Guo Zhongyuan (GuoZhongyuan-CUFE)",
+  "homepage": "https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tests/plugin.test.cjs && node tests/vendor.test.cjs && node tests/comment-images.test.cjs && node tests/drag-selection.test.cjs",
+    "test:offline": "node tests/comment-images.test.cjs && node tests/drag-selection.test.cjs",
+    "check": "node --check extension/bootstrap.js && node --check extension/core.js && node --check extension/images.js && node --check extension/comment-images.js",
+    "build": "python scripts/build.py",
+    "vendor:check": "node scripts/vendor.cjs --check"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "pdf-lib": "1.17.1"
+  }
+}
