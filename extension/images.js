@@ -380,26 +380,45 @@ var PageImages = class {
     catch(e){this.arm(s,pending,pending.caption);throw e;}
     return record.id;
   }
+  applyPageZIndex(items) {
+    const compare=(a,b)=>(a.p.y-b.p.y)||((a.p.y+a.height)-(b.p.y+b.height))||(a.p.x-b.p.x)||(a.idx-b.idx);
+    const collapsed=items.filter(it=>it.record.collapsed).sort(compare);
+    const expanded=items.filter(it=>!it.record.collapsed).sort(compare);
+    collapsed.forEach((it,rank)=>{it.card.style.zIndex=String(25+rank);});
+    expanded.forEach((it,rank)=>{it.card.style.zIndex=String(200+rank);});
+  }
+  sortRecordsForExport(records) {
+    return [...records].sort((a,b)=>(a.pageIndex-b.pageIndex)||(b.rect[3]-a.rect[3])||(b.rect[1]-a.rect[1])||(a.rect[0]-b.rect[0]));
+  }
   render(s,v) {
     if(!s.ready||!this.active)return;
-    const existing=new Set();
-    if(!s.hidden&&!s.store.blocked)for(const record of s.store.data.images) {
-      if(record.deleted)continue;
-      const pv=v.app.pdfViewer.getPageView(record.pageIndex);if(!pv?.div||!pv.viewport)continue;
-      // Only keep cards near the viewport, even for long papers with many images.
-      const box=pv.div.getBoundingClientRect();if(box.bottom < -v.win.innerHeight||box.top > v.win.innerHeight*2)continue;
-      existing.add(record.id);
-      let card=v.nodes.get(record.id);
-      if(!card||!card.isConnected){card=this.card(s,v,record.id);pv.div.append(card);v.nodes.set(record.id,card);}
-      if(card.dataset.dragging==='true')continue;
-      const p=this.core.toScreen(pv.viewport,record.rect);
-      const theme=this.resolveTheme(record.theme);
-      Object.assign(card.style,{left:p.x+'px',top:p.y+'px',width:p.width+'px',height:(record.collapsed?24:p.height)+'px'});
-      card.dataset.theme=theme.id;
-      card.dataset.collapsed=String(record.collapsed);card.querySelector('.page-image-title').textContent=record.caption||'图片';
-      const pickerBtn=card.querySelector('[data-theme-picker]');if(pickerBtn)pickerBtn.title='切换此图片配色（当前：'+theme.label+'）';
-      card.querySelector('[data-collapse]').textContent=record.collapsed?'+':'−';
-      const img=card.querySelector('img');if(img.getAttribute('src')!==record.data)img.src=record.data;
+    const existing=new Set(),byPage=new Map();
+    if(!s.hidden&&!s.store.blocked){
+      const list=s.store.data.images;
+      for(let idx=0;idx<list.length;idx++){
+        const record=list[idx];
+        if(record.deleted)continue;
+        const pv=v.app.pdfViewer.getPageView(record.pageIndex);if(!pv?.div||!pv.viewport)continue;
+        // Only keep cards near the viewport, even for long papers with many images.
+        const box=pv.div.getBoundingClientRect();if(box.bottom < -v.win.innerHeight||box.top > v.win.innerHeight*2)continue;
+        existing.add(record.id);
+        let card=v.nodes.get(record.id);
+        if(!card||!card.isConnected){card=this.card(s,v,record.id);pv.div.append(card);v.nodes.set(record.id,card);}
+        if(card.dataset.dragging==='true'){card.style.zIndex='400';continue;}
+        const p=this.core.toScreen(pv.viewport,record.rect);
+        const height=record.collapsed?24:p.height;
+        const theme=this.resolveTheme(record.theme);
+        Object.assign(card.style,{left:p.x+'px',top:p.y+'px',width:p.width+'px',height:height+'px'});
+        card.dataset.theme=theme.id;
+        card.dataset.collapsed=String(record.collapsed);card.querySelector('.page-image-title').textContent=record.caption||'图片';
+        const pickerBtn=card.querySelector('[data-theme-picker]');if(pickerBtn)pickerBtn.title='切换此图片配色（当前：'+theme.label+'）';
+        card.querySelector('[data-collapse]').textContent=record.collapsed?'+':'−';
+        const img=card.querySelector('img');if(img.getAttribute('src')!==record.data)img.src=record.data;
+        let pageItems=byPage.get(record.pageIndex);
+        if(!pageItems){pageItems=[];byPage.set(record.pageIndex,pageItems);}
+        pageItems.push({record,card,p,height,idx});
+      }
+      for(const pageItems of byPage.values())this.applyPageZIndex(pageItems);
     }
     for(const [id,node] of v.nodes)if(!existing.has(id)){node.remove();v.nodes.delete(id);}
   }
@@ -430,7 +449,7 @@ var PageImages = class {
     const record=s.store.data.images.find(i=>i.id===id);if(!record)return;
     const pv=v.app.pdfViewer.getPageView(record.pageIndex),start=this.core.toScreen(pv.viewport,record.rect);
     const startX=event.clientX,startY=event.clientY;let next={...start};
-    const capture=event.currentTarget;capture.setPointerCapture(event.pointerId);card.dataset.dragging='true';
+    const capture=event.currentTarget;capture.setPointerCapture(event.pointerId);card.dataset.dragging='true';card.style.zIndex='400';
     try{v.doc.documentElement.classList.add('page-images-dragging');}catch(_){}
     const move=e=>{
       const dx=e.clientX-startX,dy=e.clientY-startY;
@@ -521,7 +540,7 @@ var PageImages = class {
     try {
       await s.store.queue;
       if(s.store.blocked||await Zotero.Utilities.Internal.md5Async(s.store.pdfPath)!==s.store.data.pdfMD5)throw new Error('原 PDF 已变化，请重新打开阅读器后核对图片位置');
-      const records=this.core.copy(s.store.data.images.filter(i=>!i.deleted));
+      const records=this.sortRecordsForExport(this.core.copy(s.store.data.images.filter(i=>!i.deleted)));
       // Zotero's normal export includes native annotations. transfer=false is
       // essential: transfer=true would erase the library's annotation items.
       const annotations=await Zotero.PDFWorker.export(s.reader.itemID,temp,true,undefined,false);
