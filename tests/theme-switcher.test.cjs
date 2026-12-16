@@ -249,7 +249,7 @@ function createHarness(disk) {
     ],
   })]]);
 
-  // 1. Validate core.validate preserves valid themes and drops invalid ones safely
+  // 1. Validate core.validate preserves valid themes (including Zotero highlight colors) and drops invalid ones safely
   const validated = core.validate({
     schema: 1,
     libraryID: 1,
@@ -257,11 +257,17 @@ function createHarness(disk) {
     pdfMD5: 'a'.repeat(32),
     images: [
       { id: 'img-valid-1', pageIndex: 0, rect: [10, 10, 100, 100], data: png, caption: 'ok', theme: 'teal', collapsed: false, deleted: null },
+      { id: 'img-valid-y', pageIndex: 0, rect: [10, 10, 100, 100], data: png, caption: 'y', theme: 'z-yellow', collapsed: false, deleted: null },
+      { id: 'img-valid-m', pageIndex: 0, rect: [10, 10, 100, 100], data: png, caption: 'm', theme: 'z-magenta', collapsed: false, deleted: null },
+      { id: 'img-valid-g', pageIndex: 0, rect: [10, 10, 100, 100], data: png, caption: 'g', theme: 'z-gray', collapsed: false, deleted: null },
       { id: 'img-invalid-2', pageIndex: 0, rect: [10, 10, 100, 100], data: png, caption: 'bad', theme: 'neon-invalid', collapsed: false, deleted: null },
     ],
   }, { libraryID: 1, key: 'PDFTHEME' });
   assert.equal(validated.images[0].theme, 'teal');
-  assert.equal(validated.images[1].theme, undefined);
+  assert.equal(validated.images[1].theme, 'z-yellow');
+  assert.equal(validated.images[2].theme, 'z-magenta');
+  assert.equal(validated.images[3].theme, 'z-gray');
+  assert.equal(validated.images[4].theme, undefined);
 
   // 2. Start plugin and verify panel no longer has global theme section
   let h = createHarness(disk);
@@ -275,10 +281,14 @@ function createHarness(disk) {
   assert.equal(session.panel.querySelectorAll('[data-page-images-themes]').length, 0);
   h.plugin.togglePanel(session);
 
-  // 3. Verify CSS variables, bold Heiti, collapsed height, and independent card themes
+  // 3. Verify CSS variables for all 14 themes, bold Heiti, collapsed height, and independent card themes
   const styleEl = h.pdfDoc.head.children.find(n => n.dataset?.pageImagesStyle === 'true');
   assert.ok(styleEl);
-  for (const id of ['cobalt', 'teal', 'ink', 'navy', 'indigo', 'wine']) {
+  const allThemeIds = [
+    'cobalt', 'teal', 'ink', 'navy', 'indigo', 'wine',
+    'z-yellow', 'z-red', 'z-green', 'z-blue', 'z-purple', 'z-magenta', 'z-orange', 'z-gray',
+  ];
+  for (const id of allThemeIds) {
     assert.ok(styleEl.textContent.includes(`.page-image-card[data-theme="${id}"]`));
   }
   assert.ok(styleEl.textContent.includes('"SimHei"'));
@@ -293,7 +303,7 @@ function createHarness(disk) {
   assert.equal(card1.dataset.theme, 'cobalt');
   assert.equal(card2.dataset.theme, 'wine');
 
-  // 4. Open card1's inline head theme picker and switch it to navy -> card2 stays wine
+  // 4. Open card1's inline head theme picker and switch to Zotero yellow -> card2 stays wine
   const picker1 = card1.querySelector('[data-theme-picker]');
   assert.ok(picker1);
   await picker1.onclick();
@@ -301,23 +311,24 @@ function createHarness(disk) {
   assert.ok(menu, 'theme menu must be mounted on pdfDoc.body so collapsed cards never clip it');
   assert.equal(menu.dataset.imageId, 'img-legacy-01');
   const opts = menu.querySelectorAll('[data-page-images-theme-option]');
-  assert.equal(opts.length, 6);
+  assert.equal(opts.length, 14);
+  assert.equal(opts[0].dataset.pageImagesThemeOption, 'z-yellow');
   assert.equal(opts.find(o => o.dataset.pageImagesThemeOption === 'cobalt').getAttribute('aria-pressed'), 'true');
 
-  const navyOpt = opts.find(o => o.dataset.pageImagesThemeOption === 'navy');
-  await navyOpt.onclick();
+  const yellowOpt = opts.find(o => o.dataset.pageImagesThemeOption === 'z-yellow');
+  await yellowOpt.onclick();
   assert.equal(h.pdfDoc.body.querySelectorAll('[data-page-images-theme-menu]').length, 0);
-  assert.equal(card1.dataset.theme, 'navy');
+  assert.equal(card1.dataset.theme, 'z-yellow');
   assert.equal(card2.dataset.theme, 'wine');
-  assert.equal(session.store.data.images[0].theme, 'navy');
+  assert.equal(session.store.data.images[0].theme, 'z-yellow');
   assert.equal(session.store.data.images[1].theme, 'wine');
 
-  // 5. Export each card -> canvas uses each image's own theme
+  // 5. Export each card -> canvas uses each image's own theme (Zotero yellow & academic wine)
   await h.plugin.exportCard(session, session.store.data.images[0], 200, 140);
   let canvas = h.getLastCanvas();
-  assert.ok(canvas.fills.includes('#1e3a5f'));
-  assert.ok(canvas.fills.includes('#ffffff'));
-  assert.ok(canvas.strokes.includes('#1e3a5f'));
+  assert.ok(canvas.fills.includes('#fffbeb'));
+  assert.ok(canvas.fills.includes('#1f2937'));
+  assert.ok(canvas.strokes.includes('#e5b800'));
 
   await h.plugin.exportCard(session, session.store.data.images[1], 200, 140);
   canvas = h.getLastCanvas();
@@ -330,13 +341,13 @@ function createHarness(disk) {
   const modal = h.mainDoc.body.querySelector('[data-page-images-preview]');
   assert.ok(modal);
   const previewBtns = modal.querySelectorAll('[data-page-images-preview-theme]');
-  assert.equal(previewBtns.length, 6);
+  assert.equal(previewBtns.length, 14);
   assert.equal(previewBtns.find(b => b.dataset.pageImagesPreviewTheme === 'wine').getAttribute('aria-pressed'), 'true');
   previewBtns.find(b => b.dataset.pageImagesPreviewTheme === 'teal').onclick();
   const saveBtn = modal.querySelectorAll('button').find(b => b.textContent === '保存说明');
   await saveBtn.onclick();
   assert.equal(h.mainDoc.body.querySelectorAll('[data-page-images-preview]').length, 0);
-  assert.equal(card1.dataset.theme, 'navy');
+  assert.equal(card1.dataset.theme, 'z-yellow');
   assert.equal(card2.dataset.theme, 'teal');
 
   await h.plugin.stop();
@@ -347,7 +358,7 @@ function createHarness(disk) {
   session = h.plugin.sessions.get(h.reader);
   for (let i = 0; i < 20 && !session?.ready; i++) await new Promise(r => setTimeout(r, 5));
   const restoredCards = h.page.querySelectorAll('.page-image-card');
-  assert.equal(restoredCards.find(c => c.dataset.imageId === 'img-legacy-01').dataset.theme, 'navy');
+  assert.equal(restoredCards.find(c => c.dataset.imageId === 'img-legacy-01').dataset.theme, 'z-yellow');
   assert.equal(restoredCards.find(c => c.dataset.imageId === 'img-custom-02').dataset.theme, 'teal');
   await h.plugin.stop();
 

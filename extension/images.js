@@ -1,11 +1,23 @@
 const DEFAULT_THEME_ID = 'cobalt';
 const CARD_THEMES = [
-  { id: 'cobalt', label: '深海钴蓝', border: '#2563eb', outline: '#1d4ed8', header: '#eff6ff', divider: '#bfdbfe', text: '#0f172a', btnHover: '#dbeafe', shadow: '0 2px 8px rgba(37,99,235,.16)', resize: '#2563eb', dot: '#2563eb', dotRing: '#ffffff' },
-  { id: 'teal', label: '墨青黛绿', border: '#0f766e', outline: '#115e59', header: '#f0fdfa', divider: '#99f6e4', text: '#134e4a', btnHover: '#ccfbf1', shadow: '0 2px 8px rgba(15,118,110,.16)', resize: '#0f766e', dot: '#0f766e', dotRing: '#ffffff' },
-  { id: 'ink', label: '极简墨黑', border: '#1e293b', outline: '#0f172a', header: '#f1f5f9', divider: '#cbd5e1', text: '#09090b', btnHover: '#e2e8f0', shadow: '0 2px 8px rgba(15,23,42,.18)', resize: '#1e293b', dot: '#1e293b', dotRing: '#ffffff' },
-  { id: 'navy', label: '藏青深顶栏', border: '#1e3a5f', outline: '#172554', header: '#1e3a5f', divider: '#1e3a5f', text: '#ffffff', btnHover: 'rgba(255,255,255,.18)', shadow: '0 3px 10px rgba(30,58,95,.24)', resize: '#1e3a5f', dot: '#60a5fa', dotRing: '#ffffff' },
-  { id: 'indigo', label: '学院靛紫', border: '#4f46e5', outline: '#4338ca', header: '#eef2ff', divider: '#c7d2fe', text: '#1e1b4b', btnHover: '#e0e7ff', shadow: '0 2px 8px rgba(79,70,229,.16)', resize: '#4f46e5', dot: '#4f46e5', dotRing: '#ffffff' },
-  { id: 'wine', label: '胭脂酒红', border: '#9f1239', outline: '#881337', header: '#fff1f2', divider: '#fecdd3', text: '#4c0519', btnHover: '#ffe4e6', shadow: '0 2px 8px rgba(159,18,57,.16)', resize: '#9f1239', dot: '#9f1239', dotRing: '#ffffff' },
+  { id: 'cobalt', group: 'academic', label: '深海钴蓝', border: '#2563eb', outline: '#1d4ed8', header: '#eff6ff', divider: '#bfdbfe', text: '#0f172a', btnHover: '#dbeafe', shadow: '0 2px 8px rgba(37,99,235,.16)', resize: '#2563eb', dot: '#2563eb', dotRing: '#ffffff' },
+  { id: 'teal', group: 'academic', label: '墨青黛绿', border: '#0f766e', outline: '#115e59', header: '#f0fdfa', divider: '#99f6e4', text: '#134e4a', btnHover: '#ccfbf1', shadow: '0 2px 8px rgba(15,118,110,.16)', resize: '#0f766e', dot: '#0f766e', dotRing: '#ffffff' },
+  { id: 'ink', group: 'academic', label: '极简墨黑', border: '#1e293b', outline: '#0f172a', header: '#f1f5f9', divider: '#cbd5e1', text: '#09090b', btnHover: '#e2e8f0', shadow: '0 2px 8px rgba(15,23,42,.18)', resize: '#1e293b', dot: '#1e293b', dotRing: '#ffffff' },
+  { id: 'navy', group: 'academic', label: '藏青深顶栏', border: '#1e3a5f', outline: '#172554', header: '#1e3a5f', divider: '#1e3a5f', text: '#ffffff', btnHover: 'rgba(255,255,255,.18)', shadow: '0 3px 10px rgba(30,58,95,.24)', resize: '#1e3a5f', dot: '#60a5fa', dotRing: '#ffffff' },
+  { id: 'indigo', group: 'academic', label: '学院靛紫', border: '#4f46e5', outline: '#4338ca', header: '#eef2ff', divider: '#c7d2fe', text: '#1e1b4b', btnHover: '#e0e7ff', shadow: '0 2px 8px rgba(79,70,229,.16)', resize: '#4f46e5', dot: '#4f46e5', dotRing: '#ffffff' },
+  { id: 'wine', group: 'academic', label: '胭脂酒红', border: '#9f1239', outline: '#881337', header: '#fff1f2', divider: '#fecdd3', text: '#4c0519', btnHover: '#ffe4e6', shadow: '0 2px 8px rgba(159,18,57,.16)', resize: '#9f1239', dot: '#9f1239', dotRing: '#ffffff' },
+  { id: 'z-yellow', group: 'zotero', label: '黄色', border: '#e5b800', outline: '#ca8a04', header: '#fffbeb', divider: '#fde047', text: '#1f2937', btnHover: '#fef08a', shadow: '0 2px 8px rgba(234,179,8,.20)', resize: '#e5b800', dot: '#ffd400', dotRing: '#ffffff' },
+  { id: 'z-red', group: 'zotero', label: '红色', border: '#ff6666', outline: '#ef4444', header: '#fff1f2', divider: '#fecaca', text: '#450a0a', btnHover: '#ffe4e6', shadow: '0 2px 8px rgba(255,102,102,.20)', resize: '#ff6666', dot: '#ff6666', dotRing: '#ffffff' },
+  { id: 'z-green', group: 'zotero', label: '绿色', border: '#5fb236', outline: '#4d9a28', header: '#f2faee', divider: '#c5e8b4', text: '#143308', btnHover: '#e1f4d8', shadow: '0 2px 8px rgba(95,178,54,.20)', resize: '#5fb236', dot: '#5fb236', dotRing: '#ffffff' },
+  { id: 'z-blue', group: 'zotero', label: '蓝色', border: '#2ea8e5', outline: '#0284c7', header: '#eff9fe', divider: '#bae6fd', text: '#0c2d48', btnHover: '#e0f2fe', shadow: '0 2px 8px rgba(46,168,229,.20)', resize: '#2ea8e5', dot: '#2ea8e5', dotRing: '#ffffff' },
+  { id: 'z-purple', group: 'zotero', label: '紫色', border: '#a28ae5', outline: '#7c5cd6', header: '#f5f2fd', divider: '#ddd3fa', text: '#2e1a66', btnHover: '#ebe4fc', shadow: '0 2px 8px rgba(162,138,229,.22)', resize: '#a28ae5', dot: '#a28ae5', dotRing: '#ffffff' },
+  { id: 'z-magenta', group: 'zotero', label: '洋红色', border: '#e56eee', outline: '#c026d3', header: '#fdf2fe', divider: '#f5c6fa', text: '#4a044e', btnHover: '#fae2fd', shadow: '0 2px 8px rgba(229,110,238,.20)', resize: '#e56eee', dot: '#e56eee', dotRing: '#ffffff' },
+  { id: 'z-orange', group: 'zotero', label: '橙色', border: '#f19837', outline: '#d97706', header: '#fff7ed', divider: '#fed7aa', text: '#431407', btnHover: '#ffedd5', shadow: '0 2px 8px rgba(241,152,55,.20)', resize: '#f19837', dot: '#f19837', dotRing: '#ffffff' },
+  { id: 'z-gray', group: 'zotero', label: '灰色', border: '#9ca3af', outline: '#6b7280', header: '#f5f5f5', divider: '#d4d4d4', text: '#1f2937', btnHover: '#e5e5e5', shadow: '0 2px 8px rgba(156,163,175,.22)', resize: '#9ca3af', dot: '#aaaaaa', dotRing: '#ffffff' },
+];
+const CARD_THEME_GROUPS = [
+  { key: 'zotero', title: 'Zotero 标注同色' },
+  { key: 'academic', title: '精选学术配色' },
 ];
 const CARD_THEME_MAP = Object.fromEntries(CARD_THEMES.map(t => [t.id, t]));
 
@@ -18,11 +30,24 @@ var PageImages = class {
   resolveTheme(themeId) {
     return CARD_THEME_MAP[themeId] || CARD_THEME_MAP[DEFAULT_THEME_ID];
   }
+  buildThemeSwatch(d, t, compact = false) {
+    const sw = d.createElement('span');
+    const w = compact ? 14 : 16, h = compact ? 12 : 14;
+    if (t.group === 'zotero') {
+      sw.style.cssText = `display:inline-block;width:${w}px;height:${h}px;border-radius:3px;flex-shrink:0;background:${t.dot};border:1px solid rgba(15,23,42,.18);box-sizing:border-box;`;
+      return sw;
+    }
+    sw.style.cssText = `display:inline-flex;align-items:center;justify-content:center;width:${w}px;height:${h}px;border-radius:3px;flex-shrink:0;border:2px solid ${t.border};background:${t.header};box-sizing:border-box;`;
+    const bar = d.createElement('span');
+    bar.style.cssText = `display:block;width:${compact ? 6 : 8}px;height:2px;border-radius:1px;background:${t.text};`;
+    sw.append(bar);
+    return sw;
+  }
   buildCardCSS() {
     const def = this.resolveTheme(DEFAULT_THEME_ID);
     const themeVars = t => `--zpi-border:${t.border};--zpi-outline:${t.outline};--zpi-header:${t.header};--zpi-divider:${t.divider};--zpi-text:${t.text};--zpi-btn-hover:${t.btnHover};--zpi-shadow:${t.shadow};--zpi-resize:${t.resize};--zpi-dot:${t.dot};--zpi-dot-ring:${t.dotRing}`;
     const overrides = CARD_THEMES.map(t => `.page-image-card[data-theme="${t.id}"]{${themeVars(t)}}`).join('');
-    return `.page-images-placing .page{cursor:crosshair!important}.page-images-dragging,.page-images-dragging *{user-select:none!important}.page-image-card{${themeVars(def)};box-sizing:border-box;position:absolute;z-index:25;pointer-events:auto;border:2px solid var(--zpi-border);border-radius:6px;background:white;box-shadow:var(--zpi-shadow);overflow:hidden;min-width:30px;min-height:24px;user-select:none}${overrides}.page-image-card:focus-within,.page-image-card:hover{outline:2px solid var(--zpi-outline);outline-offset:1px}.page-image-head{height:24px;display:flex;align-items:center;gap:2px;background:var(--zpi-header);border-bottom:1px solid var(--zpi-divider);color:var(--zpi-text);font:700 12px/1.2 "SimHei","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;cursor:move;overflow:hidden}.page-image-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:7px;font-weight:700;color:var(--zpi-text)}.page-image-head button{border:0;background:transparent;color:var(--zpi-text);cursor:pointer;min-width:22px;height:24px;padding:0;font:700 14px sans-serif;border-radius:4px}.page-image-head button:hover{background:var(--zpi-btn-hover)}.page-image-theme-btn{display:inline-flex;align-items:center;justify-content:center;min-width:22px}.page-image-theme-dot{width:11px;height:11px;border-radius:50%;background:var(--zpi-dot);border:1.5px solid var(--zpi-dot-ring);box-shadow:0 0 0 1px rgba(15,23,42,.22);box-sizing:border-box;pointer-events:none}.page-image-content{width:100%;height:calc(100% - 24px);object-fit:contain;display:block;cursor:zoom-in}.page-image-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 55%,var(--zpi-resize) 56%,var(--zpi-resize) 62%,transparent 63%,transparent 73%,var(--zpi-resize) 74%,var(--zpi-resize) 80%,transparent 81%);border:0;touch-action:none}.page-image-card[data-collapsed=true] .page-image-head{height:100%;border-bottom:0}.page-image-card[data-collapsed=true] .page-image-head button{height:20px}.page-image-card[data-collapsed=true] .page-image-content,.page-image-card[data-collapsed=true] .page-image-resize{display:none}.page-image-theme-menu{position:fixed;z-index:100002;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:6px;box-shadow:0 10px 28px rgba(15,23,42,.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:206px;box-sizing:border-box}.page-image-theme-option{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;font:500 12px/1.25 system-ui,sans-serif;text-align:left}.page-image-theme-option:hover{background:#f8fafc}.page-image-theme-option[aria-pressed=true]{border:2px solid #0f172a;font-weight:700;background:#f8fafc}`;
+    return `.page-images-placing .page{cursor:crosshair!important}.page-images-dragging,.page-images-dragging *{user-select:none!important}.page-image-card{${themeVars(def)};box-sizing:border-box;position:absolute;z-index:25;pointer-events:auto;border:2px solid var(--zpi-border);border-radius:6px;background:white;box-shadow:var(--zpi-shadow);overflow:hidden;min-width:30px;min-height:24px;user-select:none}${overrides}.page-image-card:focus-within,.page-image-card:hover{outline:2px solid var(--zpi-outline);outline-offset:1px}.page-image-head{height:24px;display:flex;align-items:center;gap:2px;background:var(--zpi-header);border-bottom:1px solid var(--zpi-divider);color:var(--zpi-text);font:700 12px/1.2 "SimHei","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;cursor:move;overflow:hidden}.page-image-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:7px;font-weight:700;color:var(--zpi-text)}.page-image-head button{border:0;background:transparent;color:var(--zpi-text);cursor:pointer;min-width:22px;height:24px;padding:0;font:700 14px sans-serif;border-radius:4px}.page-image-head button:hover{background:var(--zpi-btn-hover)}.page-image-theme-btn{display:inline-flex;align-items:center;justify-content:center;min-width:22px}.page-image-theme-dot{width:11px;height:11px;border-radius:50%;background:var(--zpi-dot);border:1.5px solid var(--zpi-dot-ring);box-shadow:0 0 0 1px rgba(15,23,42,.22);box-sizing:border-box;pointer-events:none}.page-image-content{width:100%;height:calc(100% - 24px);object-fit:contain;display:block;cursor:zoom-in}.page-image-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 55%,var(--zpi-resize) 56%,var(--zpi-resize) 62%,transparent 63%,transparent 73%,var(--zpi-resize) 74%,var(--zpi-resize) 80%,transparent 81%);border:0;touch-action:none}.page-image-card[data-collapsed=true] .page-image-head{height:100%;border-bottom:0}.page-image-card[data-collapsed=true] .page-image-head button{height:20px}.page-image-card[data-collapsed=true] .page-image-content,.page-image-card[data-collapsed=true] .page-image-resize{display:none}.page-image-theme-menu{position:fixed;z-index:100002;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:7px;box-shadow:0 10px 28px rgba(15,23,42,.22);display:flex;flex-direction:column;gap:6px;width:232px;max-height:calc(100vh - 16px);overflow-y:auto;box-sizing:border-box}.page-image-theme-group-title{font:600 11px/1.2 system-ui,sans-serif;color:#64748b;padding:2px 2px 0}.page-image-theme-divider{border-top:1px solid #e2e8f0;padding-top:6px}.page-image-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.page-image-theme-option{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;font:500 12px/1.25 system-ui,sans-serif;text-align:left}.page-image-theme-option:hover{background:#f8fafc}.page-image-theme-option[aria-pressed=true]{border:2px solid #0f172a;font-weight:700;background:#f8fafc}`;
   }
   closeThemeMenu(v) {
     if (!v?.themeMenu) return;
@@ -45,36 +70,41 @@ var PageImages = class {
     menu.dataset.imageId = id;
     menu.setAttribute('role', 'menu');
     menu.setAttribute('aria-label', '选择图片配色');
-    for (const t of CARD_THEMES) {
-      const opt = this.button(d, '', this.safe(async () => {
-        this.closeThemeMenu(v);
-        await this.edit(s, id, i => { i.theme = t.id; });
-      }, s), '切换为「' + t.label + '」');
-      opt.removeAttribute('style');
-      opt.className = 'page-image-theme-option';
-      opt.dataset.pageImagesThemeOption = t.id;
-      opt.setAttribute('role', 'menuitemradio');
-      opt.setAttribute('aria-pressed', t.id === current.id ? 'true' : 'false');
-      const sw = d.createElement('span');
-      sw.style.cssText = `display:inline-flex;align-items:center;justify-content:center;width:16px;height:14px;border-radius:3px;flex-shrink:0;border:2px solid ${t.border};background:${t.header};box-sizing:border-box;`;
-      const bar = d.createElement('span');
-      bar.style.cssText = `display:block;width:8px;height:2px;border-radius:1px;background:${t.text};`;
-      sw.append(bar);
-      const label = d.createElement('span');
-      label.textContent = t.label;
-      label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-      opt.append(sw, label);
-      menu.append(opt);
-    }
+    CARD_THEME_GROUPS.forEach((grp, gIdx) => {
+      const groupTitle = d.createElement('div');
+      groupTitle.className = gIdx > 0 ? 'page-image-theme-group-title page-image-theme-divider' : 'page-image-theme-group-title';
+      groupTitle.textContent = grp.title;
+      menu.append(groupTitle);
+      const grid = d.createElement('div');
+      grid.className = 'page-image-theme-grid';
+      for (const t of CARD_THEMES.filter(item => item.group === grp.key)) {
+        const opt = this.button(d, '', this.safe(async () => {
+          this.closeThemeMenu(v);
+          await this.edit(s, id, i => { i.theme = t.id; });
+        }, s), '切换为「' + t.label + '」');
+        opt.removeAttribute('style');
+        opt.className = 'page-image-theme-option';
+        opt.dataset.pageImagesThemeOption = t.id;
+        opt.setAttribute('role', 'menuitemradio');
+        opt.setAttribute('aria-pressed', t.id === current.id ? 'true' : 'false');
+        const sw = this.buildThemeSwatch(d, t, false);
+        const label = d.createElement('span');
+        label.textContent = t.label;
+        label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        opt.append(sw, label);
+        grid.append(opt);
+      }
+      menu.append(grid);
+    });
     menu.addEventListener('pointerdown', e => { this.suppressNativePointer(v, e); e.stopPropagation(); });
     menu.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); this.clearNativePointer(v); });
     menu.addEventListener('click', e => e.stopPropagation());
     d.body.append(menu);
     const r = anchorBtn?.getBoundingClientRect?.() || { left: 100, right: 122, top: 100, bottom: 124 };
     const vw = v.win?.innerWidth || 800, vh = v.win?.innerHeight || 600;
-    const menuW = 206, menuH = 116;
+    const menuW = 232, menuH = Math.min(menu.offsetHeight || 290, vh - 16);
     const left = Math.max(8, Math.min((r.right ?? (r.left + 22)) - menuW, vw - menuW - 8));
-    const top = r.bottom + 4 + menuH <= vh ? r.bottom + 4 : Math.max(8, r.top - menuH - 4);
+    const top = r.bottom + 4 + menuH <= vh ? r.bottom + 4 : Math.max(8, Math.min(r.top - menuH - 4, vh - menuH - 8));
     menu.style.left = left + 'px';
     menu.style.top = top + 'px';
     v.themeMenu = menu;
@@ -489,9 +519,9 @@ var PageImages = class {
     const label=d.createElement('label');label.textContent='图片说明';label.style.display='block';
     const caption=d.createElement('textarea');caption.value=record.caption;caption.maxLength=1000;caption.rows=2;caption.style.cssText='display:block;width:100%;min-width:320px;box-sizing:border-box;margin:8px 0;';label.append(caption);inner.append(label);
     let selectedTheme=this.resolveTheme(record.theme).id;
-    const themeBox=d.createElement('div');themeBox.dataset.pageImagesPreviewThemes='true';themeBox.style.cssText='margin:8px 0 12px;';
+    const themeBox=d.createElement('div');themeBox.dataset.pageImagesPreviewThemes='true';themeBox.style.cssText='margin:8px 0 12px;max-width:680px;';
     const themeCap=d.createElement('div');themeCap.textContent='卡片配色';themeCap.style.cssText='font-size:12px;font-weight:600;margin-bottom:6px;';
-    const themeRow=d.createElement('div');themeRow.style.cssText='display:flex;flex-wrap:wrap;gap:6px;';
+    themeBox.append(themeCap);
     const previewThemeBtns=new Map();
     const syncPreviewThemes=()=>{
       for(const [tid,btn] of previewThemeBtns){
@@ -501,17 +531,21 @@ var PageImages = class {
         btn.style.fontWeight=active?'700':'500';
       }
     };
-    for(const t of CARD_THEMES){
-      const pb=this.button(d,'',()=>{selectedTheme=t.id;syncPreviewThemes();},'选择「'+t.label+'」配色');
-      pb.dataset.pageImagesPreviewTheme=t.id;
-      pb.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;background:Canvas;color:CanvasText;cursor:pointer;font:500 12px/1.3 system-ui,sans-serif;';
-      const sw=d.createElement('span');sw.style.cssText=`display:inline-flex;align-items:center;justify-content:center;width:14px;height:12px;border-radius:3px;border:2px solid ${t.border};background:${t.header};box-sizing:border-box;`;
-      const bar=d.createElement('span');bar.style.cssText=`display:block;width:6px;height:2px;background:${t.text};`;
-      sw.append(bar);
-      const lb=d.createElement('span');lb.textContent=t.label;
-      pb.append(sw,lb);themeRow.append(pb);previewThemeBtns.set(t.id,pb);
-    }
-    syncPreviewThemes();themeBox.append(themeCap,themeRow);inner.append(themeBox);
+    CARD_THEME_GROUPS.forEach((grp,gIdx)=>{
+      const grpLabel=d.createElement('div');grpLabel.textContent=grp.title;
+      grpLabel.style.cssText='font-size:11px;font-weight:600;opacity:.72;margin:'+(gIdx>0?'8px':'2px')+' 0 5px;';
+      const themeRow=d.createElement('div');themeRow.style.cssText='display:flex;flex-wrap:wrap;gap:6px;';
+      for(const t of CARD_THEMES.filter(item=>item.group===grp.key)){
+        const pb=this.button(d,'',()=>{selectedTheme=t.id;syncPreviewThemes();},'选择「'+t.label+'」配色');
+        pb.dataset.pageImagesPreviewTheme=t.id;
+        pb.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;background:Canvas;color:CanvasText;cursor:pointer;font:500 12px/1.3 system-ui,sans-serif;';
+        const sw=this.buildThemeSwatch(d,t,true);
+        const lb=d.createElement('span');lb.textContent=t.label;
+        pb.append(sw,lb);themeRow.append(pb);previewThemeBtns.set(t.id,pb);
+      }
+      themeBox.append(grpLabel,themeRow);
+    });
+    syncPreviewThemes();inner.append(themeBox);
     inner.append(this.button(d,'保存说明',this.safe(async()=>{await this.edit(s,id,i=>{i.caption=caption.value;i.theme=selectedTheme;});modal.remove();},s)),this.button(d,'关闭',()=>modal.remove()));
     modal.append(inner);modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();modal.remove();}});d.body.append(modal);caption.focus();
   }
