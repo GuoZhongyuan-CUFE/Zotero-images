@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Zotero-images v1.0.1 14 种单图独立配色方案与句图同色示例">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <filter id="menuShadow" x="-12%" y="-10%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Outer background -->
+  <rect x="0" y="0" width="960" height="440" rx="14" fill="#f8fafc"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="13.5" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header caption strip -->
+  <text x="28" y="34" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#0f172a">
+    每张贴图独立配色：8 种 Zotero 高亮同色 + 6 套精选学术配色（共 14 套）
+  </text>
+  <text x="932" y="34" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#64748b">
+    Zotero-images v1.0.1
+  </text>
+
+  <!-- Left: 14-theme grouped popup menu -->
+  <g transform="translate(24,52)" filter="url(#menuShadow)">
+    <rect x="0" y="0" width="276" height="366" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+
+    <!-- Group 1: Zotero highlight matching (8) -->
+    <text x="14" y="24" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" fill="#475569">Zotero 标注同色</text>
+
+    <!-- Row 1 -->
+    <!-- z-yellow (active) -->
+    <rect x="12" y="34" width="122" height="32" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <rect x="20" y="42" width="16" height="16" rx="3" fill="#ffd400" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="43" y="55" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" fill="#0f172a">黄色</text>
+
+    <!-- z-red -->
+    <rect x="142" y="34" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="42" width="16" height="16" rx="3" fill="#ff6666" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="173" y="55" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">红色</text>
+
+    <!-- Row 2 -->
+    <rect x="12" y="72" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="80" width="16" height="16" rx="3" fill="#5fb236" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="43" y="93" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">绿色</text>
+
+    <rect x="142" y="72" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="80" width="16" height="16" rx="3" fill="#2ea8e5" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="173" y="93" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">蓝色</text>
+
+    <!-- Row 3 -->
+    <rect x="12" y="110" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="118" width="16" height="16" rx="3" fill="#a28ae5" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="43" y="131" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">紫色</text>
+
+    <rect x="142" y="110" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="118" width="16" height="16" rx="3" fill="#e56eee" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="173" y="131" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">洋红色</text>
+
+    <!-- Row 4 -->
+    <rect x="12" y="148" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="156" width="16" height="16" rx="3" fill="#f19837" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="43" y="169" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">橙色</text>
+
+    <rect x="142" y="148" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="156" width="16" height="16" rx="3" fill="#aaaaaa" stroke="#0f172a" stroke-opacity="0.2"/>
+    <text x="173" y="169" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">灰色</text>
+
+    <!-- Divider -->
+    <line x1="12" y1="194" x2="264" y2="194" stroke="#e2e8f0"/>
+
+    <!-- Group 2: Academic palettes (6) -->
+    <text x="14" y="214" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" fill="#475569">精选学术配色</text>
+
+    <!-- Row 1: cobalt & teal -->
+    <rect x="12" y="224" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="233" width="16" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="24" y="239" width="8" height="2" rx="1" fill="#0f172a"/>
+    <text x="43" y="245" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">深海钴蓝</text>
+
+    <rect x="142" y="224" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="233" width="16" height="14" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+    <rect x="154" y="239" width="8" height="2" rx="1" fill="#134e4a"/>
+    <text x="173" y="245" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">墨青黛绿</text>
+
+    <!-- Row 2: ink & navy (full label, no ellipsis) -->
+    <rect x="12" y="262" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="271" width="16" height="14" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+    <rect x="24" y="277" width="8" height="2" rx="1" fill="#09090b"/>
+    <text x="43" y="283" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">极简墨黑</text>
+
+    <rect x="142" y="262" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="271" width="16" height="14" rx="3" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="2"/>
+    <rect x="154" y="277" width="8" height="2" rx="1" fill="#ffffff"/>
+    <text x="173" y="283" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">藏青深顶栏</text>
+
+    <!-- Row 3: indigo & wine -->
+    <rect x="12" y="300" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="309" width="16" height="14" rx="3" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="24" y="315" width="8" height="2" rx="1" fill="#1e1b4b"/>
+    <text x="43" y="321" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">学院靛紫</text>
+
+    <rect x="142" y="300" width="122" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="150" y="309" width="16" height="14" rx="3" fill="#fff1f2" stroke="#9f1239" stroke-width="2"/>
+    <rect x="154" y="315" width="8" height="2" rx="1" fill="#4c0519"/>
+    <text x="173" y="321" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#0f172a">胭脂酒红</text>
+
+    <text x="14" y="352" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#64748b">加宽面板完整显示中文名，支持单图独立持久化</text>
+  </g>
+
+  <!-- Right: Mock PDF page with matched highlight sentences and floating cards -->
+  <g transform="translate(324,52)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="612" height="366" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+
+    <!-- Simulated PDF column text + highlights on the left -->
+    <text x="24" y="32" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#0f172a">3. Empirical Findings &amp; Mechanism Analysis</text>
+
+    <!-- Highlight 1 (Yellow) -->
+    <rect x="24" y="48" width="234" height="18" rx="2" fill="#ffd400" fill-opacity="0.42"/>
+    <text x="24" y="61" font-family="Georgia,serif" font-size="11.5" fill="#1e293b">Key outcome rises sharply (Fig. 1) after policy</text>
+    <rect x="24" y="70" width="205" height="16" rx="2" fill="#f1f5f9"/>
+    <rect x="24" y="92" width="222" height="8" rx="2" fill="#e2e8f0"/>
+
+    <!-- Dashed connector yellow -->
+    <path d="M 260 57 L 292 57" stroke="#e5b800" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+    <circle cx="260" cy="57" r="3" fill="#e5b800"/>
+
+    <!-- Floating Card 1: Zotero Yellow -->
+    <g transform="translate(294,42)">
+      <rect x="0" y="0" width="294" height="90" rx="6" fill="#ffffff" stroke="#e5b800" stroke-width="2"/>
+      <path d="M1 6 Q1 1 6 1 L288 1 Q293 1 293 6 L293 24 L1 24 Z" fill="#fffbeb"/>
+      <line x1="1" y1="24" x2="293" y2="24" stroke="#fde047" stroke-width="1"/>
+      <text x="10" y="17" font-family="'SimHei','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#1f2937">黄色 · Fig. 1 政策冲击后关键变量变化</text>
+      <circle cx="244" cy="13" r="5.5" fill="#ffd400" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="262" y="17" font-family="sans-serif" font-size="13" font-weight="700" fill="#1f2937">−</text>
+      <text x="278" y="17" font-family="sans-serif" font-size="13" font-weight="700" fill="#1f2937">×</text>
+      <!-- Simple chart -->
+      <polyline points="22,74 72,68 122,52 172,44 222,38 270,34" fill="none" stroke="#ca8a04" stroke-width="2.2"/>
+      <line x1="18" y1="76" x2="276" y2="76" stroke="#cbd5e1" stroke-width="1"/>
+    </g>
+
+    <!-- Highlight 2 (Green) -->
+    <rect x="24" y="150" width="234" height="18" rx="2" fill="#5fb236" fill-opacity="0.34"/>
+    <text x="24" y="163" font-family="Georgia,serif" font-size="11.5" fill="#1e293b">Robustness checks confirm positive effects</text>
+    <rect x="24" y="174" width="194" height="8" rx="2" fill="#e2e8f0"/>
+    <rect x="24" y="188" width="218" height="8" rx="2" fill="#e2e8f0"/>
+
+    <path d="M 260 159 L 292 159" stroke="#5fb236" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+    <circle cx="260" cy="159" r="3" fill="#5fb236"/>
+
+    <!-- Floating Card 2: Zotero Green -->
+    <g transform="translate(294,144)">
+      <rect x="0" y="0" width="294" height="84" rx="6" fill="#ffffff" stroke="#5fb236" stroke-width="2"/>
+      <path d="M1 6 Q1 1 6 1 L288 1 Q293 1 293 6 L293 24 L1 24 Z" fill="#f2faee"/>
+      <line x1="1" y1="24" x2="293" y2="24" stroke="#c5e8b4" stroke-width="1"/>
+      <text x="10" y="17" font-family="'SimHei','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#143308">绿色 · 表 2 基准回归与稳健性检验</text>
+      <circle cx="244" cy="13" r="5.5" fill="#5fb236" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="262" y="17" font-family="sans-serif" font-size="13" font-weight="700" fill="#143308">−</text>
+      <text x="278" y="17" font-family="sans-serif" font-size="13" font-weight="700" fill="#143308">×</text>
+      <rect x="18" y="34" width="258" height="12" rx="2" fill="#ecfdf5"/>
+      <rect x="18" y="50" width="210" height="8" rx="2" fill="#e2e8f0"/>
+      <rect x="18" y="63" width="240" height="8" rx="2" fill="#e2e8f0"/>
+    </g>
+
+    <!-- Highlight 3 (Purple) -->
+    <rect x="24" y="248" width="234" height="18" rx="2" fill="#a28ae5" fill-opacity="0.36"/>
+    <text x="24" y="261" font-family="Georgia,serif" font-size="11.5" fill="#1e293b">Cross-domain mediation explains 42% variance</text>
+    <rect x="24" y="272" width="180" height="8" rx="2" fill="#e2e8f0"/>
+
+    <path d="M 260 257 L 292 257" stroke="#a28ae5" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+    <circle cx="260" cy="257" r="3" fill="#a28ae5"/>
+
+    <!-- Floating Card 3: Zotero Purple -->
+    <g transform="translate(294,242)">
+      <rect x="0" y="0" width="294" height="72" rx="6" fill="#ffffff" stroke="#a28ae5" stroke-width="2"/>
+      <path d="M1 6 Q1 1 6 1 L288 1 Q293 1 293 6 L293 24 L1 24 Z" fill="#f5f2fd"/>
+      <line x1="1" y1="24" x2="293" y2="24" stroke="#ddd3fa" stroke-width="1"/>
+      <text x="10" y="17" font-family="'SimHei','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2e1a66">紫色 · 图 3 中介机制路径分析</text>
+      <circle cx="244" cy="13" r="5.5" fill="#a28ae5" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="262" y="17" font-family="sans-serif" font-size="13" font-weight="700" fill="#2e1a66">−</text>
+      <text x="278" y="17" font-family="sans-serif" font-size="13" font-weight="700" fill="#2e1a66">×</text>
+      <rect x="22" y="37" width="64" height="22" rx="4" fill="#f5f2fd" stroke="#a28ae5"/>
+      <line x1="86" y1="48" x2="114" y2="48" stroke="#7c5cd6" stroke-width="1.6"/>
+      <rect x="114" y="37" width="64" height="22" rx="4" fill="#f5f2fd" stroke="#a28ae5"/>
+      <line x1="178" y1="48" x2="206" y2="48" stroke="#7c5cd6" stroke-width="1.6"/>
+      <rect x="206" y="37" width="64" height="22" rx="4" fill="#f5f2fd" stroke="#a28ae5"/>
+    </g>
+
+    <!-- Bottom Collapsed Bar: Navy Dark Header (24px) -->
+    <g transform="translate(24,326)">
+      <rect x="0" y="0" width="564" height="24" rx="6" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="10" y="16" font-family="'SimHei','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#ffffff">藏青深顶栏（折叠态 · 高 24px）· 附录补充图表，白底阅读一眼定位</text>
+      <circle cx="514" cy="12" r="5.5" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="530" y="16" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">+</text>
+      <text x="546" y="16" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">×</text>
+    </g>
+  </g>
+</svg>

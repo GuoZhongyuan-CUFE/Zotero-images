@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Zotero-images",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "在 Zotero PDF 页面放置/拖动/导出图片，并支持在批注评论中插图预览（基于 zotero-page-images 与 zotero-rich-annotation 融合改造）。",
   "author": "Guo Zhongyuan (GuoZhongyuan-CUFE)",
   "applications": {

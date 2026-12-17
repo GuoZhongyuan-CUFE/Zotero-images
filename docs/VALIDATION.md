@@ -2,6 +2,15 @@
 
 This is an experimental release, not a claim of complete native acceptance.
 
+## Recorded observations — 2026-12-17 (Zotero-images V 1.0.1)
+
+- Verified all 4 zero-dependency offline regression suites (`npm run test:offline`):
+  - `tests/comment-images.test.cjs`: magic-byte MIME validation, concurrent resource-note writes, `zra-image:` compatibility, and Gecko `requestAnimationFrame` binding (`ALL_COMMENT_IMAGE_TESTS_PASSED`).
+  - `tests/drag-selection.test.cjs`: window-capture `mousedown` selection suppression during card drags (`DRAG_SELECTION_REGRESSION_PASSED`).
+  - `tests/theme-switcher.test.cjs`: 14-theme CSS variable injection, per-card color selection via inline header dot & zoom modal, `core.validate()` theme whitelist/fallback, restart persistence, and per-card `exportCard()` rendering (`PER_IMAGE_THEME_TESTS_PASSED`).
+  - `tests/layer-order.test.cjs`: expanded-above-collapsed z-index priority, bottom-to-top stacking when multiple cards are expanded regardless of storage insertion order, temporary drag elevation (`zIndex: 400`), and `sortRecordsForExport()` top-to-bottom PDF draw order (`LAYER_ORDER_TESTS_PASSED`).
+- Verified JS syntax (`npm run check`) and deterministic `1.0.1` XPI build (`python scripts/build.py`).
+
 ## Recorded native observations — 2026-12-14 (Zotero-images V 1.0.0)
 
 Environment: Windows 11, Zotero 10.0.10 (64-bit, Gecko 140).

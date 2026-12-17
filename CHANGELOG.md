@@ -1,5 +1,25 @@
 # Changelog
 
+## Zotero-images V 1.0.1 (1.0.1) — 2026-12-17
+
+Enhancement release focused on per-image visual differentiation, highlight-color matching, and multi-card layer ergonomics on top of `v1.0.0`.
+
+- **Per-image independent color themes (14 built-in themes)**:
+  - Replaced global PDF-wide styling with per-card color customization persisted in each image record (`theme` field validated cleanly by `core.js`, preserving backward compatibility with `v1.0.0` backups).
+  - Added **8 Zotero highlight-matching colors** (`z-yellow`, `z-red`, `z-green`, `z-blue`, `z-purple`, `z-magenta`, `z-orange`, `z-gray`) alongside **6 curated academic palettes** (`cobalt` default, `teal`, `ink`, `navy`, `indigo`, `wine`).
+  - Added an inline color-dot picker button on every card header (`[data-theme-picker]`) opening a `232px` grouped popup menu on `document.body` (works on both expanded and `24px` minimized cards without clipping or text truncation), plus a synchronized theme picker inside the double-click zoom modal.
+  - Updated `exportCard()` to draw each exported PDF card with its own border, header, and caption colors.
+- **High-contrast borders & bold Heiti captions**:
+  - Styled cards with `2px` solid borders and bold Heiti (`700 12px "SimHei", "Microsoft YaHei", "PingFang SC"`) header typography with `24px` minimized alignment.
+- **Smart per-page layer ordering (`applyPageZIndex` & `sortRecordsForExport`)**:
+  - Expanded cards (`z-index: 200+`) always render above minimized bars (`z-index: 25+`) on the same page so collapsed captions never slice through open cards.
+  - Within each group, cards stack top-to-bottom by screen `y` coordinate (bottom-most card on top); dragged/resized cards temporarily elevate to `z-index: 400`; `exportPDFTo()` draws per-page records top-to-bottom to match reader stacking.
+- **Documentation & tests**:
+  - Added visual SVG showcases (`docs/assets/themes-14-showcase.svg`, `docs/assets/layer-order-showcase.svg`), expanded `README.md`, `README.en.md`, `docs/USAGE.md`, and `docs/VALIDATION.md`.
+  - Added zero-dependency regression suites `tests/theme-switcher.test.cjs` and `tests/layer-order.test.cjs`.
+
+---
+
 ## Zotero-images V 1.0.0 (1.0.0) — 2026-12-14
 
 First release under independent repository [GuoZhongyuan-CUFE/zotero-page-images-plus](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus), combining `YIKUYOO/zotero-page-images` and the annotation-comment image workflow from `LXX006/zotero-rich-annotation`.
