@@ -134,8 +134,15 @@ var PageImages = class {
       this.comments.start();
     }
     this.scan();
-    this.timerHost = this.win || globalThis;
-    this.timer = this.timerHost.setInterval(()=>this.scan(),1000);
+    const setInt = this.win?.setInterval ? this.win.setInterval.bind(this.win) : (typeof setInterval === 'function' ? setInterval : globalThis.setInterval);
+    this.timerHost = this.win?.setInterval ? this.win : (typeof clearInterval === 'function' ? { clearInterval } : globalThis);
+    if (setInt) this.timer = setInt(()=>this.scan(),1000);
+  }
+  async md5File(pdfPath) {
+    const internal=Zotero.Utilities?.Internal;
+    if(typeof internal?.md5Async==='function')return internal.md5Async(pdfPath);
+    if(typeof internal?.md5==='function')return internal.md5(Zotero.File.pathToFile(pdfPath),true);
+    throw new Error('Zotero MD5 接口不可用');
   }
   safe(callback,session) {
     // Event cancellation must happen before the native reader sees the event.
@@ -209,7 +216,7 @@ var PageImages = class {
       const path=this.paths.join(this.directory,token+'.json');
       const identity={libraryID:item.libraryID,key:item.key};
       const pdfPath=await item.getFilePathAsync();if(!pdfPath)throw new Error('PDF 文件不可读');
-      const pdfMD5=await Zotero.Utilities.Internal.md5Async(pdfPath);
+      const pdfMD5=await this.md5File(pdfPath);
       let data={schema:1,...identity,pdfMD5,images:[]};
       if(await this.io.exists(path)) {
         const stat=await this.io.stat(path);if(stat.size>this.core.MAX_FILE)throw new Error('图片文件超过 80 MB，请先备份并检查');
@@ -224,7 +231,7 @@ var PageImages = class {
   async commit(store,mutator) {
     if(store.blocked)throw new Error('PDF 文件已变化，已暂停图片定位；原图片数据仍保留。');
     const operation=store.queue.catch(()=>{}).then(async()=>{
-      if(await Zotero.Utilities.Internal.md5Async(store.pdfPath)!==store.data.pdfMD5){store.blocked=true;throw new Error('PDF 文件已变化，已暂停图片定位；原图片数据仍保留。');}
+      if(await this.md5File(store.pdfPath)!==store.data.pdfMD5){store.blocked=true;throw new Error('PDF 文件已变化，已暂停图片定位；原图片数据仍保留。');}
       const next=this.core.copy(store.data);await mutator(next);
       this.core.validate(next,store.identity);next.updated=new Date().toISOString();
       const text=JSON.stringify(next);
@@ -271,7 +278,8 @@ var PageImages = class {
     const Ci=Components.interfaces;
     const fp=Components.classes['@mozilla.org/filepicker;1'].createInstance(Ci.nsIFilePicker);
     const win=this.getWindow();if(!win)throw new Error('Zotero 主窗口不可用');
-    fp.init(win.browsingContext,title,save?Ci.nsIFilePicker.modeSave:Ci.nsIFilePicker.modeOpen);
+    const mode=save?Ci.nsIFilePicker.modeSave:Ci.nsIFilePicker.modeOpen;
+    try{fp.init(win.browsingContext,title,mode);}catch(_){fp.init(win,title,mode);}
     fp.appendFilter(pattern==='*.pdf'?'PDF 文档':'支持的文件',pattern);
     if(save){fp.defaultString=defaultName;fp.defaultExtension=defaultName.split('.').pop();}
     const result=await new Promise(resolve=>fp.open(resolve));
@@ -573,7 +581,7 @@ var PageImages = class {
     s.exporting=true;this.notice(s,'正在导出图片与批注…');
     try {
       await s.store.queue;
-      if(s.store.blocked||await Zotero.Utilities.Internal.md5Async(s.store.pdfPath)!==s.store.data.pdfMD5)throw new Error('原 PDF 已变化，请重新打开阅读器后核对图片位置');
+      if(s.store.blocked||await this.md5File(s.store.pdfPath)!==s.store.data.pdfMD5)throw new Error('原 PDF 已变化，请重新打开阅读器后核对图片位置');
       const records=this.sortRecordsForExport(this.core.copy(s.store.data.images.filter(i=>!i.deleted)));
       // Zotero's normal export includes native annotations. transfer=false is
       // essential: transfer=true would erase the library's annotation items.

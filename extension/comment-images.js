@@ -308,7 +308,11 @@ var PageImagesComments = (() => {
       const fp = Components.classes['@mozilla.org/filepicker;1'].createInstance(Ci.nsIFilePicker);
       const win = this.getWindow();
       if (!win) throw new Error('Zotero 主窗口不可用');
-      fp.init(win.browsingContext, '选择批注图片（PNG / JPEG / GIF / WebP）', Ci.nsIFilePicker.modeOpenMultiple);
+      try {
+        fp.init(win.browsingContext, '选择批注图片（PNG / JPEG / GIF / WebP）', Ci.nsIFilePicker.modeOpenMultiple);
+      } catch (_) {
+        fp.init(win, '选择批注图片（PNG / JPEG / GIF / WebP）', Ci.nsIFilePicker.modeOpenMultiple);
+      }
       fp.appendFilter('图片文件', '*.png;*.jpg;*.jpeg;*.gif;*.webp');
       const result = await new Promise(resolve => fp.open(resolve));
       if (result === Ci.nsIFilePicker.returnCancel) return [];

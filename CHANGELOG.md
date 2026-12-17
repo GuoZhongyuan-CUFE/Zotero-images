@@ -14,9 +14,12 @@ Enhancement release focused on per-image visual differentiation, highlight-color
 - **Smart per-page layer ordering (`applyPageZIndex` & `sortRecordsForExport`)**:
   - Expanded cards (`z-index: 200+`) always render above minimized bars (`z-index: 25+`) on the same page so collapsed captions never slice through open cards.
   - Within each group, cards stack top-to-bottom by screen `y` coordinate (bottom-most card on top); dragged/resized cards temporarily elevate to `z-index: 400`; `exportPDFTo()` draws per-page records top-to-bottom to match reader stacking.
+- **Zotero 7 / 8 / 9 / 10 cross-version compatibility (`strict_min_version: "7.0"`, `strict_max_version: "10.*"`)**:
+  - Widened `manifest.json` compatibility range to support Zotero 7, 8, 9, and 10 (verified natively on Windows / Zotero 10.0.10–10.0.11; experimental support for Zotero 7–9).
+  - Added Gecko 115 / Zotero 7 fallbacks for `nsIFilePicker.init()` (`win.browsingContext` → `win`), `bootstrap.js` cold-start timers (`Timer.sys.mjs` / `Timer.jsm`), and `Zotero.Utilities.Internal.md5Async` → `md5` (`md5File()`).
 - **Documentation & tests**:
   - Added visual SVG showcases (`docs/assets/themes-14-showcase.svg`, `docs/assets/layer-order-showcase.svg`), expanded `README.md`, `README.en.md`, `docs/USAGE.md`, and `docs/VALIDATION.md`.
-  - Added zero-dependency regression suites `tests/theme-switcher.test.cjs` and `tests/layer-order.test.cjs`.
+  - Added zero-dependency regression suites `tests/theme-switcher.test.cjs`, `tests/layer-order.test.cjs`, and `tests/compat-zotero7.test.cjs`.
 
 ---
 

@@ -1,7 +1,22 @@
 var PageImagesPlugin;
+function resolveTimers(win) {
+  if (typeof setInterval === 'function' && typeof clearInterval === 'function') {
+    return { setInterval, clearInterval };
+  }
+  if (win?.setInterval && win?.clearInterval) {
+    return {
+      setInterval: win.setInterval.bind(win),
+      clearInterval: win.clearInterval.bind(win),
+    };
+  }
+  try { return ChromeUtils.importESModule('resource://gre/modules/Timer.sys.mjs'); } catch (_) {}
+  try { return ChromeUtils.import('resource://gre/modules/Timer.jsm'); } catch (_) {}
+  return {};
+}
 async function startup({id,version,rootURI}) {
   await Zotero.initializationPromise;
   const win = Zotero.getMainWindow();
+  const timers = resolveTimers(win);
   const scope = {
     Zotero,
     Services,
@@ -9,8 +24,8 @@ async function startup({id,version,rootURI}) {
     Components,
     IOUtils: typeof IOUtils !== 'undefined' ? IOUtils : win?.IOUtils,
     PathUtils: typeof PathUtils !== 'undefined' ? PathUtils : win?.PathUtils,
-    setInterval: typeof setInterval !== 'undefined' ? setInterval : win?.setInterval?.bind(win),
-    clearInterval: typeof clearInterval !== 'undefined' ? clearInterval : win?.clearInterval?.bind(win),
+    setInterval: timers.setInterval,
+    clearInterval: timers.clearInterval,
   };
   Services.scriptloader.loadSubScript(rootURI+'core.js',scope,'UTF-8');
   Services.scriptloader.loadSubScript(rootURI+'pdf-lib.js',scope,'UTF-8');

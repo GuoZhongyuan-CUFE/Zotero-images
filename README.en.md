@@ -1,13 +1,13 @@
 # Zotero-images V 1.0.1 (Zotero Page Images Plus)
 
-![Zotero 10](https://img.shields.io/badge/Zotero-10.0%20--%2010.*-cc2936?style=flat-square)
+![Zotero 7-10](https://img.shields.io/badge/Zotero-7.0%20--%2010.*-cc2936?style=flat-square)
 ![Version 1.0.1](https://img.shields.io/badge/Release-v1.0.1-2563eb?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
-![Offline Tests](https://img.shields.io/badge/Offline_Tests-4%2F4_Passing-0f766e?style=flat-square)
+![Offline Tests](https://img.shields.io/badge/Offline_Tests-5%2F5_Passing-0f766e?style=flat-square)
 
 [中文文档](README.md) · [What's New in v1.0.1](#whats-new-in-v101-changes-after-v100) · [Visual Showcase](#visual-showcase) · [Releases](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases) · [Changelog](CHANGELOG.md) · [Validation Status](docs/VALIDATION.md)
 
-An enhanced image annotation plugin for **Zotero 10** (verified on **Windows 11 / Zotero 10.0.10 64-bit**). Place, move, resize, caption, fold, color-code, and export floating image cards directly on PDF pages **and** embed/preview images directly inside Zotero's native PDF annotation comments.
+An enhanced image annotation plugin for **Zotero 7 / 8 / 9 / 10** (natively verified on **Windows 11 / Zotero 10.0.10–10.0.11 64-bit**, with cross-version core API fallbacks implemented for Zotero 7 / 8 / 9). Place, move, resize, caption, fold, color-code, and export floating image cards directly on PDF pages **and** embed/preview images directly inside Zotero's native PDF annotation comments.
 
 ---
 

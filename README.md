@@ -1,13 +1,13 @@
 # Zotero-images V 1.0.1（页内图片增强版）
 
-![Zotero 10](https://img.shields.io/badge/Zotero-10.0%20--%2010.*-cc2936?style=flat-square)
+![Zotero 7-10](https://img.shields.io/badge/Zotero-7.0%20--%2010.*-cc2936?style=flat-square)
 ![Version 1.0.1](https://img.shields.io/badge/Release-v1.0.1-2563eb?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
-![Offline Tests](https://img.shields.io/badge/Offline_Tests-4%2F4_Passing-0f766e?style=flat-square)
+![Offline Tests](https://img.shields.io/badge/Offline_Tests-5%2F5_Passing-0f766e?style=flat-square)
 
 [English](README.en.md) · [v1.0.1 更新亮点](#v101-更新亮点100-之后的新增与优化) · [效果演示图文](#效果演示) · [安装与升级](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases) · [使用说明](docs/USAGE.md) · [变更日志](CHANGELOG.md) · [验证状态](docs/VALIDATION.md)
 
-面向 **Zotero 10**（实机验证于 **Windows 11 / Zotero 10.0.10 64-bit**）的 PDF 图片批注增强插件：既可以在 PDF 页面空白处直接放置、拖动、缩放、折叠、分色并导出浮动图片卡片，也可以直接在 Zotero 原生批注的**评论框**中插入并预览图片。
+面向 **Zotero 7 / 8 / 9 / 10**（已实机验证于 **Windows 11 / Zotero 10.0.10–10.0.11 64-bit**，Zotero 7 / 8 / 9 已完成核心 API 跨版本兼容适配）的 PDF 图片批注增强插件：既可以在 PDF 页面空白处直接放置、拖动、缩放、折叠、分色并导出浮动图片卡片，也可以直接在 Zotero 原生批注的**评论框**中插入并预览图片。
 
 ---
 
@@ -173,7 +173,7 @@ flowchart LR
 
 ## 运行环境、存储与限制
 
-- **兼容范围**：面向 Windows 上的 **Zotero 10.0.x**（已实机验证 **10.0.10 64-bit**）。Zotero 7/8、macOS、Linux 及移动端尚未完成实机验证；界面语言当前为中文。
+- **兼容范围**：`strict_min_version` 为 `7.0`、`strict_max_version` 为 `10.*`，支持 **Zotero 7 / 8 / 9 / 10**。已在 **Windows 11 / Zotero 10.0.10–10.0.11 (64-bit)** 完成实机验证；**Zotero 7 / 8 / 9** 已在代码层面补齐核心 API 跨版本兜底（`nsIFilePicker`、`Timer`、`md5` 兼容），当前作为实验性支持，欢迎提交 Issue 反馈实机体验；Zotero 6 不支持。macOS、Linux 及移动端尚未完成实机验证；界面语言当前为中文。
 - **页内浮动图片限制**：每份 PDF 最多保存 100 条记录 / 80 MB（含软删除记录以便恢复）；不修改原始 PDF，但若原 PDF 发生内容变化（MD5 不匹配），插件会锁定该文档的图片定位以防错位。加密、数字签名或带非零固有页面旋转的 PDF 尚未经过实机导出验收。
 - **批注评论插图限制**：请勿手动删除带 `page-images-comment-assets:<pdfKey>` 标签的资源笔记或其子附件，否则评论中的对应图片将无法加载；从评论中移除图片标记时不会自动删除底层附件文件（与 `zotero-rich-annotation` 行为一致）。
 - **隐私与安全**：无任何网络请求、遥测、账号或在线翻译接口；仅通过文件头魔数校验图片格式，绝不加载外部 `http(s)://` 或本地 `file://` 图片路径。
@@ -214,8 +214,8 @@ npm run test:offline
 
 ```text
 extension/
-  manifest.json            插件清单（Zotero 10.0 - 10.*，当前 v1.0.1）
-  bootstrap.js             Zotero 10 启动/卸载与主窗口生命周期钩子
+  manifest.json            插件清单（Zotero 7.0 - 10.*，当前 v1.0.1）
+  bootstrap.js             Zotero 7-10 启动/卸载、定时器回退与主窗口生命周期钩子
   core.js                  页内图片坐标换算、单图主题校验与本地 JSON 校验
   images.js                页内浮动图片图层、14 色分色、智能叠序、PDF 导出与防划词拖动控制
   comment-images.js        批注评论插图、资源笔记存储、画廊预览与灯箱
@@ -227,6 +227,7 @@ tests/
   drag-selection.test.cjs  零依赖拖图防文字粘连回归测试
   theme-switcher.test.cjs  零依赖 14 色单图分色与持久化测试
   layer-order.test.cjs     零依赖同页多图图层排序与导出叠序测试
+  compat-zotero7.test.cjs  零依赖 Zotero 7-10 API 跨版本回退测试
 scripts/
   build.py                 确定性 XPI 构建与 update.json 生成脚本
   vendor.cjs               pdf-lib 校验脚本
