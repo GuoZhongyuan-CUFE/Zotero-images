@@ -1,14 +1,14 @@
 {
-  "name": "zotero-page-images-plus",
+  "name": "zotero-images",
   "version": "1.0.1",
   "private": true,
   "description": "Zotero-images V 1.0.1: PDF page-overlay images, PDF export, and annotation-comment image embedding for Zotero 7-10 (based on zotero-page-images & zotero-rich-annotation)",
   "license": "MIT",
   "author": "Guo Zhongyuan (GuoZhongyuan-CUFE)",
-  "homepage": "https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus#readme",
+  "homepage": "https://github.com/GuoZhongyuan-CUFE/Zotero-images#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus.git"
+    "url": "https://github.com/GuoZhongyuan-CUFE/Zotero-images.git"
   },
   "engines": {
     "node": ">=22"

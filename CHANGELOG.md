@@ -25,10 +25,10 @@ Enhancement release focused on per-image visual differentiation, highlight-color
 
 ## Zotero-images V 1.0.0 (1.0.0) — 2026-12-14
 
-First release under independent repository [GuoZhongyuan-CUFE/zotero-page-images-plus](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus), combining `YIKUYOO/zotero-page-images` and the annotation-comment image workflow from `LXX006/zotero-rich-annotation`.
+First release under independent repository [GuoZhongyuan-CUFE/Zotero-images](https://github.com/GuoZhongyuan-CUFE/Zotero-images), combining `YIKUYOO/zotero-page-images` and the annotation-comment image workflow from `LXX006/zotero-rich-annotation`.
 
 - **Independent plugin identity & Zotero 10.0.10 compatibility**:
-  - Switched plugin ID to `zotero-images@guozhongyuan-cufe.github.io`, name to `Zotero-images`, version to `1.0.0`, and `update_url` / `homepage_url` to `GuoZhongyuan-CUFE/zotero-page-images-plus`.
+  - Switched plugin ID to `zotero-images@guozhongyuan-cufe.github.io`, name to `Zotero-images`, version to `1.0.0`, and `update_url` / `homepage_url` to `GuoZhongyuan-CUFE/Zotero-images`.
   - Widened `strict_max_version` to `10.*` and added `update.json` generation in `scripts/build.py`.
   - Hardened `bootstrap.js` and `images.js` against `null` main window during cold startup (`onMainWindowLoad` / `onMainWindowUnload`).
 - **Annotation-comment image embedding (`extension/comment-images.js`)**:

@@ -2,7 +2,7 @@
 
 ## Upstream Zotero plugins (MIT License)
 
-This project (`Zotero-images` / `zotero-page-images-plus`, maintained at https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus) is a derivative mashup built upon two MIT-licensed open-source Zotero 10 plugins:
+This project (`Zotero-images`, maintained at https://github.com/GuoZhongyuan-CUFE/Zotero-images) is a derivative mashup built upon two MIT-licensed open-source Zotero 10 plugins:
 
 1. **YIKUYOO/zotero-page-images** (`v1.0.0-beta.1`)
    - Source: https://github.com/YIKUYOO/zotero-page-images

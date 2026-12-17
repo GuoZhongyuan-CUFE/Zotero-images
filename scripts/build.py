@@ -50,7 +50,7 @@ def main():
                 'updates': [
                     {
                         'version': manifest['version'],
-                        'update_link': f"https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases/download/v{manifest['version']}/{xpi.name}",
+                        'update_link': f"https://github.com/GuoZhongyuan-CUFE/Zotero-images/releases/download/v{manifest['version']}/{xpi.name}",
                         'update_hash': f'sha256:{digest}',
                         'applications': {
                             'zotero': {

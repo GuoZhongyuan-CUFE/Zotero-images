@@ -5,7 +5,7 @@
 ![License MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Offline Tests](https://img.shields.io/badge/Offline_Tests-5%2F5_Passing-0f766e?style=flat-square)
 
-[English](README.en.md) · [v1.0.1 更新亮点](#v101-更新亮点100-之后的新增与优化) · [效果演示图文](#效果演示) · [安装与升级](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases) · [使用说明](docs/USAGE.md) · [变更日志](CHANGELOG.md) · [验证状态](docs/VALIDATION.md)
+[English](README.en.md) · [v1.0.1 更新亮点](#v101-更新亮点100-之后的新增与优化) · [效果演示图文](#效果演示) · [安装与升级](https://github.com/GuoZhongyuan-CUFE/Zotero-images/releases) · [使用说明](docs/USAGE.md) · [变更日志](CHANGELOG.md) · [验证状态](docs/VALIDATION.md)
 
 面向 **Zotero 7 / 8 / 9 / 10**（已实机验证于 **Windows 11 / Zotero 10.0.10–10.0.11 64-bit**，Zotero 7 / 8 / 9 已完成核心 API 跨版本兼容适配）的 PDF 图片批注增强插件：既可以在 PDF 页面空白处直接放置、拖动、缩放、折叠、分色并导出浮动图片卡片，也可以直接在 Zotero 原生批注的**评论框**中插入并预览图片。
 
@@ -147,7 +147,7 @@ flowchart LR
 
 ### 安装步骤
 
-1. 从本仓库 [Releases](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases) 页面下载最新的 `zotero-images-1.0.1.xpi` 安装包。
+1. 从本仓库 [Releases](https://github.com/GuoZhongyuan-CUFE/Zotero-images/releases) 页面下载最新的 `zotero-images-1.0.1.xpi` 安装包。
 2. 打开 Zotero，进入 **工具 → 插件**，点击右上角齿轮图标 → **从文件安装插件…**（或直接把 `.xpi` 拖入插件管理器窗口）。
 
 ### 从 v1.0.0 或早期测试版升级说明

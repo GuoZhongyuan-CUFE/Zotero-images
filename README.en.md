@@ -5,7 +5,7 @@
 ![License MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Offline Tests](https://img.shields.io/badge/Offline_Tests-5%2F5_Passing-0f766e?style=flat-square)
 
-[中文文档](README.md) · [What's New in v1.0.1](#whats-new-in-v101-changes-after-v100) · [Visual Showcase](#visual-showcase) · [Releases](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases) · [Changelog](CHANGELOG.md) · [Validation Status](docs/VALIDATION.md)
+[中文文档](README.md) · [What's New in v1.0.1](#whats-new-in-v101-changes-after-v100) · [Visual Showcase](#visual-showcase) · [Releases](https://github.com/GuoZhongyuan-CUFE/Zotero-images/releases) · [Changelog](CHANGELOG.md) · [Validation Status](docs/VALIDATION.md)
 
 An enhanced image annotation plugin for **Zotero 7 / 8 / 9 / 10** (natively verified on **Windows 11 / Zotero 10.0.10–10.0.11 64-bit**, with cross-version core API fallbacks implemented for Zotero 7 / 8 / 9). Place, move, resize, caption, fold, color-code, and export floating image cards directly on PDF pages **and** embed/preview images directly inside Zotero's native PDF annotation comments.
 
@@ -27,7 +27,7 @@ An enhanced image annotation plugin for **Zotero 7 / 8 / 9 / 10** (natively veri
 
 ## Attribution & Lineage
 
-This project (`zotero-page-images-plus`) is a mashup and heavy modification built on top of two MIT-licensed open-source Zotero 10 plugins:
+This project (`Zotero-images`) is a mashup and heavy modification built on top of two MIT-licensed open-source Zotero 10 plugins:
 
 1. **[YIKUYOO/zotero-page-images](https://github.com/YIKUYOO/zotero-page-images)** (`v1.0.0-beta.1`, MIT License)
    - Serves as the base codebase for floating PDF page-overlay image cards, coordinate persistence, local JSON backup/restore, and `pdf-lib`-powered PDF export preserving Zotero native annotations.
@@ -100,7 +100,7 @@ flowchart LR
 
 ## Getting Started & Upgrading
 
-1. Download `zotero-images-1.0.1.xpi` from [Releases](https://github.com/GuoZhongyuan-CUFE/zotero-page-images-plus/releases).
+1. Download `zotero-images-1.0.1.xpi` from [Releases](https://github.com/GuoZhongyuan-CUFE/Zotero-images/releases).
 2. In Zotero, open **Tools → Plugins → gear menu → Install Plugin From File…** and select `zotero-images-1.0.1.xpi`.
    - **Upgrading from `v1.0.0`**: Installs cleanly in-place under the same ID (`zotero-images@guozhongyuan-cufe.github.io`), keeping all existing cards, captions, and comment images intact.
    - **Upgrading from early test build `page-images@local.research`**: Uninstall the old test build first before installing `v1.0.1`; existing `page-image-notes/` data and resource notes are preserved automatically.
